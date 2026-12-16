@@ -1,0 +1,14 @@
+.git
+__pycache__/
+*.pyc
+runtime/
+.env
+*.sqlite3
+Скриншоты.docx
+README.txt
+REPORT.txt
+brief.txt
+API.txt
+Проверки.txt
+AGENTS.md
+Запустить.cmd

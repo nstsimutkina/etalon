@@ -1,0 +1,20 @@
+name: etalon-portal
+
+services:
+  portal:
+    build: .
+    image: etalon-portal:local
+    container_name: etalon-portal
+    init: true
+    ports:
+      - "8775:8776"
+    volumes:
+      # База сохраняется на компьютере и не теряется при пересборке.
+      - portal-data:/app/runtime
+    environment:
+      PYTHONUNBUFFERED: "1"
+    restart: unless-stopped
+
+volumes:
+  portal-data:
+    name: etalon-portal-data

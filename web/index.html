@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Клиентский портал студии «Контур»</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="training">Учебный проект · только вымышленные данные · работает на этом компьютере</div>
+
+<header>
+  <a class="brand" href="/">Контур <span>студия цифровых проектов</span></a>
+  <span id="identity"></span>
+  <button id="logout" hidden>Выйти</button>
+</header>
+
+<main>
+  <p id="notice" role="status" aria-live="polite"></p>
+
+  <!-- Экран входа: показывается, когда сеанса нет -->
+  <section id="login-view" class="login" hidden>
+    <p class="kicker">УЧЕБНЫЙ ПОРТАЛ</p>
+    <h1>Все ваши заявки.<br>Один личный кабинет.</h1>
+    <p>Ход работы и переписка с оператором — рядом с заявкой.</p>
+    <form id="login-form" aria-labelledby="login-heading">
+      <h2 id="login-heading">Вход в портал</h2>
+      <label for="login">Учебный логин</label>
+      <input id="login" name="login" autocomplete="username" required maxlength="80" placeholder="client-a" aria-describedby="login-hint login-error">
+      <label for="password">Учебный пароль</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="200" aria-describedby="login-error">
+      <span id="login-hint" class="hint">Логины: client-a, client-b, operator. Пароль вы задали при первом запуске сервера.</span>
+      <p id="login-error" class="error" role="alert"></p>
+      <button class="primary">Войти</button>
+    </form>
+  </section>
+
+  <!-- Личный кабинет -->
+  <section id="dashboard" hidden>
+    <div class="heading">
+      <div>
+        <p class="kicker">ЛИЧНЫЙ КАБИНЕТ</p>
+        <h1 id="dashboard-title">Мои заявки</h1>
+        <p class="hint">Вы вошли как <strong id="user-name"></strong>.</p>
+        <p id="operator-hint" class="hint" hidden>Вы вошли как оператор. Переводить заявки и отвечать клиентам нужно в окне оператора: <a href="/operator">открыть окно оператора</a>.</p>
+      </div>
+      <div class="actions">
+        <button id="new-request" class="primary">Новая заявка</button>
+        <button id="refresh">Обновить</button>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <aside class="panel" aria-label="Список заявок">
+        <h2 id="list-heading">Заявки</h2>
+        <label for="filter">Показать заявки</label>
+        <select id="filter" aria-describedby="filter-hint">
+          <option value="">Все статусы</option>
+          <option value="new">Новая</option>
+          <option value="in_progress">В работе</option>
+          <option value="done">Готово</option>
+        </select>
+        <span id="filter-hint" class="hint">Фильтр показывает только заявки, уже доступные вам.</span>
+        <p id="list-state" role="status" aria-live="polite"></p>
+        <ul id="request-list" aria-labelledby="list-heading"></ul>
+      </aside>
+
+      <div class="detail-column">
+        <!-- Форма новой заявки -->
+        <section id="create-panel" class="panel" hidden>
+          <h2 id="create-heading">Новая заявка</h2>
+          <form id="create-form" novalidate aria-labelledby="create-heading">
+            <label for="title">Тема</label>
+            <input id="title" name="title" required maxlength="80" placeholder="Например: Лендинг для мастерской «Линия»" aria-describedby="title-hint title-error">
+            <span id="title-hint" class="hint">От 3 до 80 символов.</span>
+            <p id="title-error" class="error" role="alert"></p>
+
+            <label for="body">Описание</label>
+            <textarea id="body" name="body" required maxlength="2000" rows="5" placeholder="Что нужно сделать" aria-describedby="body-hint body-error"></textarea>
+            <span id="body-hint" class="hint">От 10 до 2000 символов.</span>
+            <p id="body-error" class="error" role="alert"></p>
+
+            <button class="primary">Создать заявку</button>
+          </form>
+        </section>
+
+        <!-- Просмотр выбранной заявки -->
+        <section id="detail" class="panel" tabindex="-1" aria-labelledby="detail-number" hidden>
+          <p class="kicker">ЗАЯВКА</p>
+          <h2 id="detail-number"></h2>
+          <p><span id="detail-status" class="badge"></span></p>
+          <h3>Тема</h3>
+          <p id="detail-title" class="user-text"></p>
+          <h3>Описание</h3>
+          <p id="detail-body" class="user-text"></p>
+          <p class="hint">Создана: <span id="detail-created"></span><br>Последнее изменение: <span id="detail-updated"></span></p>
+          <p id="detail-error" class="error" role="alert"></p>
+
+          <h3>История статусов</h3>
+          <ol id="history" class="history"></ol>
+
+          <h3>Сообщения по заявке</h3>
+          <div id="messages" class="messages"></div>
+          <p id="closed-note" class="hint" hidden>Заявка завершена. Переписка доступна для чтения.</p>
+          <form id="message-form" aria-labelledby="message-heading">
+            <h3 id="message-heading">Новое сообщение</h3>
+            <label for="text">Ваше сообщение</label>
+            <textarea id="text" name="text" required maxlength="1000" rows="3" aria-describedby="text-hint text-error"></textarea>
+            <span id="text-hint" class="hint">От 1 до 1000 символов. Оператор увидит его в окне по адресу /operator.</span>
+            <p id="text-error" class="error" role="alert"></p>
+            <button class="primary">Отправить сообщение</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Учебная студия «Контур»</footer>
+</body>
+</html>
